@@ -1,3 +1,4 @@
+
 #include <Arduino.h>
 #include <WiFi.h>
 
@@ -6,55 +7,55 @@ const char* ssid = "Imaan";
 const char* password = "imaan1603";
 
 // Static IP configuration
-IPAddress local_IP(10, 94, 130, 150);
-IPAddress gateway(10, 94, 130, 193);
+IPAddress local_IP(192, 168, 1, 15);
+IPAddress gateway(192, 168, 1, 25);
 IPAddress subnet(255, 255, 255, 0);
-IPAddress dns(10, 94, 130, 193);
+IPAddress dns(8.8, 8, 8, 8); // Google DNS
 
 void setup() {
-    Serial.begin(115200);
-    delay(1000);
+  Serial.begin(115200);
+  delay(1000);
 
-    Serial.println();
-    Serial.println("ESP32 Static IP Wi-Fi Connection");
+  Serial.println();
+  Serial.println("ESP32 Static IP Wi-Fi Connection");
 
-    // Set Wi-Fi Station mode
-    WiFi.mode(WIFI_STA);
+  // Set Wi-Fi Station mode
+  WiFi.mode(WIFI_STA);
 
-    // Configure Static IP
-    if (!WiFi.config(local_IP, gateway, subnet, dns)) {
-        Serial.println("Static IP configuration failed!");
-    }
+  // Configure Static IP
+  if (!WiFi.config(local_IP, gateway, subnet, dns)) {
+    Serial.println("Static IP configuration failed!");
+  }
 
-    // Connect to Wi-Fi
-    Serial.println("Connecting to WiFi...");
-    WiFi.begin(ssid, password);
+  // Connect to Wi-Fi
+  Serial.println("Connecting to WiFi...");
 
-    // Wait for connection
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
+  WiFi.begin(ssid, password);
 
-    Serial.println();
-    Serial.println("WiFi Connected Successfully!");
+  // Wait for connection
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
 
-    // Display network information
-    Serial.println("Network Configuration:");
+  Serial.println();
+  Serial.println("WiFi Connected Successfully!");
 
-    Serial.print("IP Address: ");
-    Serial.println(WiFi.localIP());
+  // Display network information
+  Serial.println("Network Configuration:");
 
-    Serial.print("Gateway: ");
-    Serial.println(WiFi.gatewayIP());
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.localIP());
 
-    Serial.print("Subnet Mask: ");
-    Serial.println(WiFi.subnetMask());
+  Serial.print("Gateway: ");
+  Serial.println(WiFi.gatewayIP());
 
-    Serial.print("DNS: ");
-    Serial.println(WiFi.dnsIP());
+  Serial.print("Subnet Mask: ");
+  Serial.println(WiFi.subnetMask());
+
+  Serial.print("Primary DNS: ");
+  Serial.println(WiFi.dnsIP());
 }
 
 void loop() {
-    // No repeated task required
 }
