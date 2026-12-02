@@ -1,37 +1,138 @@
+# ESP32 Wi-Fi Connection Using Static IP Address
 
-This directory is intended for project header files.
+## 1. Project Overview
 
-A header file is a file containing C declarations and macro definitions
-to be shared between several project source files. You request the use of a
-header file in your project source file (C, C++, etc) located in `src` folder
-by including it, with the C preprocessing directive `#include'.
+This project demonstrates how to connect an ESP32 development board to a Wi-Fi network using a **Static IP Address** instead of obtaining an IP address automatically through DHCP.
 
-```src/main.c
+A static IP address is manually assigned to the ESP32. This allows the device to use a consistent IP address whenever it connects to the network.
 
-#include "header.h"
+## 2. Objectives
 
-int main (void)
-{
- ...
-}
+- Understand the concept of a Static IP Address.
+- Connect the ESP32 to a Wi-Fi network in Station (STA) mode.
+- Configure a static IP address using `WiFi.config()`.
+- Set the gateway, subnet mask, and DNS server.
+- Check the Wi-Fi connection status.
+- Display network information in the Serial Monitor.
+
+## 3. Hardware Requirements
+
+- ESP32 Development Board
+- USB Cable
+- Computer or Laptop
+- Wi-Fi Router
+
+## 4. Software Requirements
+
+- Visual Studio Code
+- PlatformIO Extension
+- Arduino Framework for ESP32
+- Serial Monitor
+
+## 5. Network Configuration
+
+The following network settings are used in this project:
+
+| Setting | Value |
+|---|---|
+| Wi-Fi Mode | Station (STA) |
+| Static IP Address | 10.94.130.150 |
+| Gateway | 10.94.130.193 |
+| Subnet Mask | 255.255.255.0 |
+| DNS Server | 10.94.130.193 |
+
+**Note:** These are the currently configured example values. Before using them, verify that the subnet mask matches your router's network and that the static IP address is not already being used by another device.
+
+## 6. Project Structure
+
+```text
+ESP32-Static-IP-Homework/
+│
+├── src/
+│   └── main.cpp
+│
+├── platformio.ini
+├── diagram.json
+├── wokwi.toml
+└── README.md
 ```
 
-Including a header file produces the same results as copying the header file
-into each source file that needs it. Such copying would be time-consuming
-and error-prone. With a header file, the related declarations appear
-in only one place. If they need to be changed, they can be changed in one
-place, and programs that include the header file will automatically use the
-new version when next recompiled. The header file eliminates the labor of
-finding and changing all the copies as well as the risk that a failure to
-find one copy will result in inconsistencies within a program.
+## 7. How the Project Works
 
-In C, the convention is to give header files names that end with `.h'.
+1. The ESP32 starts in Station (STA) mode.
+2. The static IP address, gateway, subnet mask, and DNS server are configured.
+3. The ESP32 attempts to connect to the selected Wi-Fi network.
+4. The program checks whether the connection is successful.
+5. If connected, the assigned network information is displayed in the Serial Monitor.
+6. If the connection fails, an error message is displayed.
 
-Read more about using header files in official GCC documentation:
+## 8. Important Functions
 
-* Include Syntax
-* Include Operation
-* Once-Only Headers
-* Computed Includes
+- `WiFi.mode(WIFI_STA)` – Sets the ESP32 to Station mode.
+- `WiFi.config()` – Configures the static IP address and network settings.
+- `WiFi.begin()` – Starts the Wi-Fi connection process.
+- `WiFi.status()` – Checks the current Wi-Fi connection status.
+- `WiFi.localIP()` – Returns the ESP32's local IP address.
+- `WiFi.gatewayIP()` – Returns the gateway address.
+- `WiFi.subnetMask()` – Returns the subnet mask.
+- `WiFi.dnsIP()` – Returns the DNS server address.
 
-https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+## 9. How to Run the Project
+
+1. Open the project folder in Visual Studio Code.
+2. Make sure the PlatformIO extension is installed.
+3. Open `src/main.cpp`.
+4. Enter your Wi-Fi name and password.
+5. Verify the static IP, gateway, subnet mask, and DNS settings.
+6. Connect the ESP32 to your computer using a USB cable.
+7. Build the project using PlatformIO.
+8. Upload the code to the ESP32.
+9. Open the Serial Monitor at **115200 baud rate**.
+10. Check the connection status and displayed network information.
+
+## 10. PlatformIO Commands
+
+Build the project:
+
+```bash
+pio run
+```
+
+Upload the program:
+
+```bash
+pio run --target upload
+```
+
+Open the Serial Monitor:
+
+```bash
+pio device monitor
+```
+
+## 11. DHCP vs Static IP
+
+| DHCP | Static IP |
+|---|---|
+| IP address is assigned automatically. | IP address is configured manually. |
+| Usually handled by the router. | Configured by the user or administrator. |
+| Address may change over time. | Address remains consistent unless changed. |
+| Requires less manual configuration. | Requires correct network settings. |
+
+## 12. Expected Output
+
+When the ESP32 connects successfully, the Serial Monitor should display:
+
+- Wi-Fi connection successful.
+- Static IP address.
+- Gateway address.
+- Subnet mask.
+- DNS server address.
+
+**Note:** Add your actual Serial Monitor screenshot here after successfully running the project.
+
+## 13. Conclusion
+
+In this project, we learned how to connect an ESP32 to a Wi-Fi network using a Static IP Address. We configured the IP address, gateway, subnet mask, and DNS server using the `WiFi.config()` function.
+
+We also learned the difference between DHCP and Static IP addressing and how to check the ESP32's Wi-Fi connection status using the Serial Monitor.
