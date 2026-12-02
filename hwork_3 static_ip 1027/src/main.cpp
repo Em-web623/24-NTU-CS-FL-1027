@@ -7,10 +7,10 @@ const char* ssid = "Imaan";
 const char* password = "imaan1603";
 
 // Static IP configuration
-IPAddress local_IP(10, 94, 130, 150);
-IPAddress gateway(10, 94, 130, 193);
+IPAddress local_IP(192, 168, 1, 15);
+IPAddress gateway(192, 168, 1, 25);
 IPAddress subnet(255, 255, 255, 0);
-IPAddress dns(10, 94, 130, 193);
+IPAddress dns(8.8, 8, 8, 8); // Google DNS
 
 void setup() {
   Serial.begin(115200);

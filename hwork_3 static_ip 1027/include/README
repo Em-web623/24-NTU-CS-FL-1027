@@ -36,10 +36,10 @@ The following network settings are used in this project:
 | Setting | Value |
 |---|---|
 | Wi-Fi Mode | Station (STA) |
-| Static IP Address | 10.94.130.150 |
-| Gateway | 10.94.130.193 |
+| Static IP Address | 192.168.1.15 |
+| Gateway | 192.168.1.20|
 | Subnet Mask | 255.255.255.0 |
-| DNS Server | 10.94.130.193 |
+| DNS Server | 8,8,8,8 |
 
 **Note:** These are the currently configured example values. Before using them, verify that the subnet mask matches your router's network and that the static IP address is not already being used by another device.
 
