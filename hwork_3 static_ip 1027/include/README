@@ -45,7 +45,6 @@ The following network settings are used in this project:
 
 ## 6. Project Structure
 
-```text
 ESP32-Static-IP-Homework/
 │
 ├── src/
@@ -94,21 +93,21 @@ ESP32-Static-IP-Homework/
 
 Build the project:
 
-```bash
+bash
 pio run
-```
+
 
 Upload the program:
 
-```bash
+bash
 pio run --target upload
-```
+
 
 Open the Serial Monitor:
 
-```bash
+bash
 pio device monitor
-```
+
 
 ## 11. DHCP vs Static IP
 
@@ -129,7 +128,7 @@ When the ESP32 connects successfully, the Serial Monitor should display:
 - Subnet mask.
 - DNS server address.
 
-**Note:** Add your actual Serial Monitor screenshot here after successfully running the project.
+Note:Add your actual Serial Monitor screenshot here after successfully running the project.
 
 ## 13. Conclusion
 
